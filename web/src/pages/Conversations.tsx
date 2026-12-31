@@ -117,7 +117,7 @@ export function Conversations({ initial }: { initial?: string }) {
             className="btn small"
             onClick={async () => {
               if (!confirmAsk(t('Entwurf jetzt an {to} senden?', { to: thread.data.contact.email || name(thread.data.contact) }))) return;
-              const r = await act(() => api.post('/api/messages', { contact_id: thread.data.contact.id, channel: 'email', subject: m.subject, body: m.body }));
+              const r = await act(() => api.post('/api/messages', { contact_id: thread.data.contact.id, channel: 'email', subject: m.subject, body: m.body, fromMailbox: true }));
               if (r && r.status !== 'failed') {
                 await api.del(`/api/messages/${m.id}`);
                 toast(r.status === 'logged' ? t('Gespeichert (kein Versand-Anbieter eingerichtet)') : t('Gesendet'));
@@ -249,6 +249,7 @@ export function Conversations({ initial }: { initial?: string }) {
                 <div onInput={tx ? inbox.typing : undefined} className="tx-composer-wrap">
                 <Composer
                   key={thread.data.contact.id}
+                  fromMailbox
                   contact={thread.data.contact}
                   chat={thread.data.messages.some((m: any) => m.channel === 'chat')}
                   templates={templates.data}

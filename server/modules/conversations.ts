@@ -95,7 +95,7 @@ export const conversationsModule: Module = {
       const contactId = str(ctx.body.contact_id, 'Kontakt', { required: true });
       if (!getContact(app, ctx.locationId, contactId)) throw notFound('Kontakt nicht gefunden');
       const body = str(ctx.body.body, 'Nachricht', { required: true, max: 100_000 });
-      // "fromMailbox" is what the contact page asks for; API keys, MCP, workflows and campaigns never use it.
+      // "fromMailbox" is what the contact page and the Conversations reply box ask for; API keys, MCP, workflows and campaigns never use it.
       const mailbox = channel === 'email' && ctx.body.fromMailbox ? ownSendingMailbox(app, ctx) : undefined;
       const subject = str(ctx.body.subject, 'Betreff', { max: 300 });
       const isHtml = !!ctx.body.isHtml;

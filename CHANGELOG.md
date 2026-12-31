@@ -8,7 +8,7 @@ production deploy; 1.1.0 starts the next line. The Android app keeps its own ver
 
 ### Fixed
 - **E-mail from the contact page now carries your signature:** if you connected a mailbox that may send, the *E-Mail* tab of a contact
-  sends from it, with its signature and without the company footer and unsubscribe link, and files the mail in the conversation. Do not
+  and the reply box in *Conversations* send from it, with its signature and without the company footer and unsubscribe link, and files the mail in the conversation. Do not
   disturb and the consent check apply as before. Without an own mailbox, and for SMS, campaigns, workflows and the API, nothing changes.
 
 ### Added
