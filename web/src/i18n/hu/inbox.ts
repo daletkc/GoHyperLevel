@@ -139,4 +139,6 @@ export default {
   'Ticket erstellen': 'Hibajegy létrehozása',
   'Nachrichtenverlauf': 'Üzenetelőzmények',
   'DND': 'DND',
+  Antworten: 'Válasz',
+  'Antwort schließen': 'Válasz bezárása',
 } satisfies Catalog;

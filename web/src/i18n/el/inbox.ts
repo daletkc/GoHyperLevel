@@ -139,4 +139,6 @@ export default {
   'Ticket erstellen': 'Δημιουργία αιτήματος',
   'Nachrichtenverlauf': 'Ιστορικό μηνυμάτων',
   'DND': 'DND',
+  Antworten: 'Απάντηση',
+  'Antwort schließen': 'Κλείσιμο απάντησης',
 } satisfies Catalog;

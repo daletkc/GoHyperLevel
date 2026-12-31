@@ -47,6 +47,13 @@ export function Conversations({ initial }: { initial?: string }) {
   useEffect(() => void (thread.data?.contact?.id && publishSelection({ contactId: thread.data.contact.id })), [thread.data?.contact?.id]);
   const templates = useLoad(() => api.get<any[]>('/api/templates'), []);
   const inbox = useTeamInbox(sel, list.reload, thread.reload);
+  // The reply box stays closed until it is used, so the history gets the height. A waiting draft opens it.
+  const [writing, setWriting] = useState(false);
+  useEffect(() => setWriting(false), [sel]);
+  useEffect(() => {
+    if (draft) setWriting(true);
+  }, [draft?.id]);
+  const focusReply = () => document.querySelector<HTMLTextAreaElement>('.inbox .thread .composer textarea, .inbox .thread textarea:not(.tx-note-input)')?.focus();
   const tx = inbox.enabled && inbox.meta ? inbox.meta : null;
   const rows = list.data ?? [];
   const toggle = (id: string) => setChecked((c) => (c.has(id) ? new Set([...c].filter((x) => x !== id)) : new Set([...c, id])));
@@ -63,7 +70,7 @@ export function Conversations({ initial }: { initial?: string }) {
     mine: () => sel && quick(() => api.post(`/api/inbox/conversations/${sel}/assign`, { user_id: 'me' })),
     snooze: () => sel && setSnoozeKey((k) => k + 1),
     note: () => sel && setNoteKey((k) => k + 1),
-    reply: () => document.querySelector<HTMLTextAreaElement>('.inbox .thread .composer textarea, .inbox .thread textarea:not(.tx-note-input)')?.focus(),
+    reply: () => (setWriting(true), setTimeout(focusReply, 0)),
     toggle: () => sel && toggle(sel),
     search: () => searchRef.current?.querySelector('input')?.focus(),
     help: () => setHelp(true),
@@ -242,11 +249,19 @@ export function Conversations({ initial }: { initial?: string }) {
                   ),
                 )}
               </div>
-              {tx && inbox.state && <NoteComposer convId={sel} people={tx.people} me={tx.me} focusKey={noteKey} onSaved={inbox.refresh} />}
-              <MailThreadPanel conversationId={sel} contact={thread.data.contact} messages={thread.data.messages} onChanged={() => (thread.reload(), list.reload())} />
+              {/* One row for every way to answer; each one opens only when used. */}
+              <div className="reply-dock">
+                {meta.ready && (
+                  <button type="button" className="btn small" aria-expanded={writing} data-tour="composer" onClick={() => (setWriting(!writing), !writing && setTimeout(focusReply, 0))}>
+                    <Icon name="send" size={14} /> {writing ? t('Antwort schließen') : t('Antworten')}
+                  </button>
+                )}
+                {tx && inbox.state && <NoteComposer convId={sel} people={tx.people} me={tx.me} focusKey={noteKey} onSaved={inbox.refresh} />}
+                <MailThreadPanel conversationId={sel} contact={thread.data.contact} messages={thread.data.messages} onChanged={() => (thread.reload(), list.reload())} />
+              </div>
               {tx && <CollisionBanner viewers={inbox.viewers} />}
               {meta.ready && (
-                <div onInput={tx ? inbox.typing : undefined} className="tx-composer-wrap">
+                <div onInput={tx ? inbox.typing : undefined} className={`composer-slot${writing ? '' : ' closed'}`}>
                 <Composer
                   key={thread.data.contact.id}
                   contact={thread.data.contact}

@@ -139,4 +139,6 @@ export default {
   'Ticket erstellen': 'Crea ticket',
   'Nachrichtenverlauf': 'Cronologia messaggi',
   'DND': 'DND',
+  Antworten: 'Rispondi',
+  'Antwort schließen': 'Chiudi risposta',
 } satisfies Catalog;

@@ -139,4 +139,6 @@ export default {
   'Ticket erstellen': 'Buat tiket',
   'Nachrichtenverlauf': 'Riwayat pesan',
   'DND': 'Jangan ganggu',
+  Antworten: 'Balas',
+  'Antwort schließen': 'Tutup balasan',
 } satisfies Catalog;

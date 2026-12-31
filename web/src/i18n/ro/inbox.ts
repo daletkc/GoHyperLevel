@@ -139,4 +139,6 @@ export default {
   'Ticket erstellen': 'Creează tichet',
   'Nachrichtenverlauf': 'Istoricul mesajelor',
   'DND': 'DND',
+  Antworten: 'Răspunde',
+  'Antwort schließen': 'Închide răspunsul',
 } satisfies Catalog;

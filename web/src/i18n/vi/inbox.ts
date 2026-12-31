@@ -139,4 +139,6 @@ export default {
   'Ticket erstellen': 'Tạo ticket',
   'Nachrichtenverlauf': 'Lịch sử tin nhắn',
   'DND': 'DND',
+  Antworten: 'Trả lời',
+  'Antwort schließen': 'Đóng phần trả lời',
 } satisfies Catalog;

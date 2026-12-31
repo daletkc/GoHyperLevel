@@ -139,4 +139,6 @@ export default {
   'Ticket erstellen': 'Vytvořit tiket',
   'Nachrichtenverlauf': 'Historie zpráv',
   'DND': 'DND',
+  Antworten: 'Odpovědět',
+  'Antwort schließen': 'Zavřít odpověď',
 } satisfies Catalog;

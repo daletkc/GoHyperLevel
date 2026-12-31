@@ -143,4 +143,6 @@ export default {
   // accessibility: the thread as a message log
   Nachrichtenverlauf: 'Historial de mensajes',
   'DND': 'No molestar',
+  Antworten: 'Responder',
+  'Antwort schließen': 'Cerrar respuesta',
 } satisfies Catalog;

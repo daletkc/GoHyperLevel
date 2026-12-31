@@ -139,4 +139,6 @@ export default {
   'Ticket erstellen': 'יצירת פנייה',
   'Nachrichtenverlauf': 'היסטוריית הודעות',
   'DND': 'DND',
+  Antworten: 'תשובה',
+  'Antwort schließen': 'סגירת התשובה',
 } satisfies Catalog;

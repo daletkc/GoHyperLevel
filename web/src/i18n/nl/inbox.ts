@@ -139,4 +139,6 @@ export default {
   'Ticket erstellen': 'Ticket aanmaken',
   'Nachrichtenverlauf': 'Berichtgeschiedenis',
   'DND': 'DND',
+  Antworten: 'Antwoorden',
+  'Antwort schließen': 'Antwoord sluiten',
 } satisfies Catalog;

@@ -139,4 +139,6 @@ export default {
   'Ticket erstellen': 'สร้างทิกเก็ต',
   'Nachrichtenverlauf': 'ประวัติข้อความ',
   'DND': 'DND',
+  Antworten: 'ตอบกลับ',
+  'Antwort schließen': 'ปิดการตอบกลับ',
 } satisfies Catalog;

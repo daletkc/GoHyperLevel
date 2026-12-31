@@ -139,4 +139,6 @@ export default {
   'Ticket erstellen': 'Skapa ärende',
   'Nachrichtenverlauf': 'Meddelandehistorik',
   'DND': 'DND',
+  Antworten: 'Svara',
+  'Antwort schließen': 'Stäng svaret',
 } satisfies Catalog;

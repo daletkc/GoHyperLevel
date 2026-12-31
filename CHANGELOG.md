@@ -6,6 +6,11 @@ production deploy; 1.1.0 starts the next line. The Android app keeps its own ver
 
 ## [Unreleased]
 
+### Fixed
+- **Conversations showed only a line or two of the history on a laptop:** an open conversation now gives its height to the messages
+  (more than 20 lines on a 1366 × 768 window). The reply box opens with *Reply*, the `r` key or a waiting draft; reply, internal note and
+  mailbox reply share one row, the header and the status controls are tighter, and the side columns are narrower on laptop widths.
+
 ### Added
 - **Show the public demo inside another site:** `PGHL_DEMO_EMBED_ORIGINS` names the https sites that may show a demo instance in a
   frame. Off by default and ignored outside demo mode, so an instance with real data stays unframeable

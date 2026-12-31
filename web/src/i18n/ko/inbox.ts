@@ -139,4 +139,6 @@ export default {
   'Ticket erstellen': '티켓 만들기',
   'Nachrichtenverlauf': '메시지 기록',
   'DND': '연락 금지',
+  Antworten: '답글',
+  'Antwort schließen': '답장 닫기',
 } satisfies Catalog;

@@ -139,4 +139,6 @@ export default {
   'Ticket erstellen': 'Opret sag',
   'Nachrichtenverlauf': 'Beskedhistorik',
   'DND': 'DND',
+  Antworten: 'Svar',
+  'Antwort schließen': 'Luk svar',
 } satisfies Catalog;

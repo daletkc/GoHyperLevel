@@ -139,4 +139,6 @@ export default {
   'Ticket erstellen': 'チケットを作成',
   'Nachrichtenverlauf': 'メッセージ履歴',
   'DND': '連絡停止',
+  Antworten: '返信',
+  'Antwort schließen': '返信を閉じる',
 } satisfies Catalog;

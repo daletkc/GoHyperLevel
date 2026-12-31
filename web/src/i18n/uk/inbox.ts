@@ -139,4 +139,6 @@ export default {
   'Ticket erstellen': 'Створити тікет',
   'Nachrichtenverlauf': 'Історія повідомлень',
   'DND': 'DND',
+  Antworten: 'Відповісти',
+  'Antwort schließen': 'Закрити відповідь',
 } satisfies Catalog;

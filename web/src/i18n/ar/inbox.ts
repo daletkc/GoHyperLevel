@@ -139,4 +139,6 @@ export default {
   'Ticket erstellen': 'إنشاء تذكرة',
   'Nachrichtenverlauf': 'سجل الرسائل',
   'DND': 'عدم الإزعاج',
+  Antworten: 'رد',
+  'Antwort schließen': 'إغلاق الرد',
 } satisfies Catalog;

@@ -139,4 +139,6 @@ export default {
   'Ticket erstellen': 'Créer un ticket',
   'Nachrichtenverlauf': 'Historique des messages',
   'DND': 'Ne pas déranger',
+  Antworten: 'Répondre',
+  'Antwort schließen': 'Fermer la réponse',
 } satisfies Catalog;

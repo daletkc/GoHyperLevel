@@ -139,4 +139,6 @@ export default {
   'Ticket erstellen': 'Destek talebi oluştur',
   'Nachrichtenverlauf': 'Mesaj geçmişi',
   'DND': 'Rahatsız etmeyin',
+  Antworten: 'Yanıtla',
+  'Antwort schließen': 'Yanıtı kapat',
 } satisfies Catalog;

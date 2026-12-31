@@ -139,4 +139,6 @@ export default {
   'Ticket erstellen': '建立工單',
   'Nachrichtenverlauf': '訊息歷史紀錄',
   'DND': '勿擾',
+  Antworten: '回覆',
+  'Antwort schließen': '關閉回覆',
 } satisfies Catalog;

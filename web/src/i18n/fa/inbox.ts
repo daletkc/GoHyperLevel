@@ -139,4 +139,6 @@ export default {
   'Ticket erstellen': 'ایجاد تیکت',
   'Nachrichtenverlauf': 'تاریخچهٔ پیام‌ها',
   'DND': 'DND',
+  Antworten: 'پاسخ',
+  'Antwort schließen': 'بستن پاسخ',
 } satisfies Catalog;

@@ -139,4 +139,6 @@ export default {
   'Ticket erstellen': 'टिकट बनाएँ',
   'Nachrichtenverlauf': 'मैसेज इतिहास',
   'DND': 'परेशान न करें',
+  Antworten: 'जवाब दें',
+  'Antwort schließen': 'जवाब बंद करें',
 } satisfies Catalog;
