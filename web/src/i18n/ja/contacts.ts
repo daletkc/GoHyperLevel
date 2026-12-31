@@ -73,6 +73,8 @@ export default {
   'Nachricht': 'メッセージ',
   '{chars} Zeichen · {sms} SMS': '{chars}文字 · SMS{sms}通',
   'Platzhalter wie {{contact.first_name}} gehen hier nicht – nur in Workflows/Kampagnen.': '{{contact.first_name}}のような差し込み項目はここでは使えません。ワークフローとキャンペーンでのみ使えます。',
+  'Gestaltete Vorlage: kommt formatiert an, Platzhalter werden beim Senden ausgefüllt.': 'デザイン済みテンプレート：書式付きで届き、差し込み項目は送信時に入力されます。',
+  'Vorschau': 'プレビュー',
   'Kontakt nach DSGVO gelöscht': 'GDPRに基づきコンタクトを削除しました',
   'Kontakt nach DSGVO löschen': 'GDPRに基づきコンタクトを削除',
   'Endgültig löschen': '完全に削除',

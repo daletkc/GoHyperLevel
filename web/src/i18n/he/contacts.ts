@@ -73,6 +73,8 @@ export default {
   'Nachricht': 'הודעה',
   '{chars} Zeichen · {sms} SMS': '{chars} תווים · {sms} SMS',
   'Platzhalter wie {{contact.first_name}} gehen hier nicht – nur in Workflows/Kampagnen.': 'ממלאי מקום כמו {{contact.first_name}} לא פועלים כאן – רק בתהליכי עבודה/קמפיינים.',
+  'Gestaltete Vorlage: kommt formatiert an, Platzhalter werden beim Senden ausgefüllt.': 'תבנית מעוצבת: מגיעה מעוצבת, והשדות מתמלאים בעת השליחה.',
+  'Vorschau': 'תצוגה מקדימה',
   'Kontakt nach DSGVO gelöscht': 'איש הקשר נמחק לפי GDPR',
   'Kontakt nach DSGVO löschen': 'מחיקת איש קשר לפי GDPR',
   'Endgültig löschen': 'מחיקה לצמיתות',

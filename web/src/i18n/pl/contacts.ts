@@ -73,6 +73,8 @@ export default {
   'Nachricht': 'Wiadomość',
   '{chars} Zeichen · {sms} SMS': 'Znaki: {chars} · SMS: {sms}',
   'Platzhalter wie {{contact.first_name}} gehen hier nicht – nur in Workflows/Kampagnen.': 'Symbole zastępcze takie jak {{contact.first_name}} nie działają tutaj – tylko w przepływach pracy i kampaniach.',
+  'Gestaltete Vorlage: kommt formatiert an, Platzhalter werden beim Senden ausgefüllt.': 'Zaprojektowany szablon: dotrze sformatowany, a znaczniki zostaną wypełnione przy wysyłce.',
+  'Vorschau': 'Podgląd',
   'Kontakt nach DSGVO gelöscht': 'Kontakt usunięty zgodnie z RODO',
   'Kontakt nach DSGVO löschen': 'Usuń kontakt zgodnie z RODO',
   'Endgültig löschen': 'Usuń trwale',

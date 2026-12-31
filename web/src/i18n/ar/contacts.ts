@@ -73,6 +73,8 @@ export default {
   'Nachricht': 'الرسالة',
   '{chars} Zeichen · {sms} SMS': '{chars} حرف · {sms} SMS',
   'Platzhalter wie {{contact.first_name}} gehen hier nicht – nur in Workflows/Kampagnen.': 'العناصر النائبة مثل {{contact.first_name}} لا تعمل هنا – فقط في عمليات سير العمل والحملات.',
+  'Gestaltete Vorlage: kommt formatiert an, Platzhalter werden beim Senden ausgefüllt.': 'قالب مصمَّم: يصل منسَّقًا وتُملأ الحقول عند الإرسال.',
+  'Vorschau': 'معاينة',
   'Kontakt nach DSGVO gelöscht': 'تم حذف جهة الاتصال وفق DSGVO',
   'Kontakt nach DSGVO löschen': 'حذف جهة الاتصال وفق DSGVO',
   'Endgültig löschen': 'حذف نهائي',

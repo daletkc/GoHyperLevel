@@ -73,6 +73,8 @@ export default {
   'Nachricht': 'Üzenet',
   '{chars} Zeichen · {sms} SMS': '{chars} karakter · {sms} SMS',
   'Platzhalter wie {{contact.first_name}} gehen hier nicht – nur in Workflows/Kampagnen.': 'Az olyan helyőrzők, mint a {{contact.first_name}}, itt nem működnek – csak munkafolyamatokban és kampányokban.',
+  'Gestaltete Vorlage: kommt formatiert an, Platzhalter werden beim Senden ausgefüllt.': 'Megtervezett sablon: formázva érkezik meg, a helyőrzők küldéskor töltődnek ki.',
+  'Vorschau': 'Előnézet',
   'Kontakt nach DSGVO gelöscht': 'Kontakt törölve (GDPR)',
   'Kontakt nach DSGVO löschen': 'Kontakt törlése (GDPR)',
   'Endgültig löschen': 'Végleges törlés',

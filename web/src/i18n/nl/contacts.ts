@@ -73,6 +73,8 @@ export default {
   'Nachricht': 'Bericht',
   '{chars} Zeichen · {sms} SMS': '{chars} tekens · {sms} SMS',
   'Platzhalter wie {{contact.first_name}} gehen hier nicht – nur in Workflows/Kampagnen.': 'Placeholders zoals {{contact.first_name}} werken hier niet – alleen in workflows/campagnes.',
+  'Gestaltete Vorlage: kommt formatiert an, Platzhalter werden beim Senden ausgefüllt.': 'Opgemaakte sjabloon: komt opgemaakt aan, plaatsaanduidingen worden bij het verzenden ingevuld.',
+  'Vorschau': 'Voorbeeld',
   'Kontakt nach DSGVO gelöscht': 'Contact gewist (AVG)',
   'Kontakt nach DSGVO löschen': 'Contact wissen (AVG)',
   'Endgültig löschen': 'Definitief verwijderen',

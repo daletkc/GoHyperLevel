@@ -73,6 +73,8 @@ export default {
   'Nachricht': 'Besked',
   '{chars} Zeichen · {sms} SMS': '{chars} tegn · {sms} SMS',
   'Platzhalter wie {{contact.first_name}} gehen hier nicht – nur in Workflows/Kampagnen.': 'Pladsholdere som {{contact.first_name}} virker ikke her – kun i workflows/kampagner.',
+  'Gestaltete Vorlage: kommt formatiert an, Platzhalter werden beim Senden ausgefüllt.': 'Designet skabelon: ankommer formateret, og pladsholdere udfyldes ved afsendelse.',
+  'Vorschau': 'Forhåndsvisning',
   'Kontakt nach DSGVO gelöscht': 'Kontakten er slettet efter GDPR',
   'Kontakt nach DSGVO löschen': 'Slet kontakt efter GDPR',
   'Endgültig löschen': 'Slet permanent',

@@ -73,6 +73,8 @@ export default {
   'Nachricht': '메시지',
   '{chars} Zeichen · {sms} SMS': '{chars}자 · SMS {sms}건',
   'Platzhalter wie {{contact.first_name}} gehen hier nicht – nur in Workflows/Kampagnen.': '{{contact.first_name}} 같은 자리표시자는 여기서 쓸 수 없어요. 워크플로/캠페인에서만 쓸 수 있어요.',
+  'Gestaltete Vorlage: kommt formatiert an, Platzhalter werden beim Senden ausgefüllt.': '디자인 템플릿: 서식이 적용된 상태로 도착하며 자리표시자는 보낼 때 채워집니다.',
+  'Vorschau': '미리보기',
   'Kontakt nach DSGVO gelöscht': 'GDPR에 따라 연락처를 삭제했어요',
   'Kontakt nach DSGVO löschen': 'GDPR에 따라 연락처 삭제',
   'Endgültig löschen': '영구 삭제',

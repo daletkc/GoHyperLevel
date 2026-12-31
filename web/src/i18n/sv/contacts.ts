@@ -73,6 +73,8 @@ export default {
   'Nachricht': 'Meddelande',
   '{chars} Zeichen · {sms} SMS': '{chars} tecken · {sms} SMS',
   'Platzhalter wie {{contact.first_name}} gehen hier nicht – nur in Workflows/Kampagnen.': 'Platshållare som {{contact.first_name}} fungerar inte här – bara i arbetsflöden/kampanjer.',
+  'Gestaltete Vorlage: kommt formatiert an, Platzhalter werden beim Senden ausgefüllt.': 'Designad mall: kommer fram formaterad och platshållare fylls i när du skickar.',
+  'Vorschau': 'Förhandsgranskning',
   'Kontakt nach DSGVO gelöscht': 'Kontakten raderad enligt GDPR',
   'Kontakt nach DSGVO löschen': 'Radera kontakt enligt GDPR',
   'Endgültig löschen': 'Radera permanent',

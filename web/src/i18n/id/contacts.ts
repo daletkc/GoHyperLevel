@@ -73,6 +73,8 @@ export default {
   'Nachricht': 'Pesan',
   '{chars} Zeichen · {sms} SMS': '{chars} karakter · {sms} SMS',
   'Platzhalter wie {{contact.first_name}} gehen hier nicht – nur in Workflows/Kampagnen.': 'Placeholder seperti {{contact.first_name}} tidak berfungsi di sini – hanya di alur kerja/kampanye.',
+  'Gestaltete Vorlage: kommt formatiert an, Platzhalter werden beim Senden ausgefüllt.': 'Templat berdesain: diterima sesuai format, placeholder diisi saat dikirim.',
+  'Vorschau': 'Pratinjau',
   'Kontakt nach DSGVO gelöscht': 'Kontak dihapus sesuai GDPR',
   'Kontakt nach DSGVO löschen': 'Hapus kontak sesuai GDPR',
   'Endgültig löschen': 'Hapus permanen',

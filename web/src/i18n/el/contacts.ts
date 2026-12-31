@@ -73,6 +73,8 @@ export default {
   'Nachricht': 'Μήνυμα',
   '{chars} Zeichen · {sms} SMS': '{chars} χαρακτήρες · {sms} SMS',
   'Platzhalter wie {{contact.first_name}} gehen hier nicht – nur in Workflows/Kampagnen.': 'Μεταβλητές όπως {{contact.first_name}} δεν λειτουργούν εδώ – μόνο σε ροές εργασίας/καμπάνιες.',
+  'Gestaltete Vorlage: kommt formatiert an, Platzhalter werden beim Senden ausgefüllt.': 'Σχεδιασμένο πρότυπο: φτάνει μορφοποιημένο και τα πεδία συμπληρώνονται κατά την αποστολή.',
+  'Vorschau': 'Προεπισκόπηση',
   'Kontakt nach DSGVO gelöscht': 'Η επαφή διαγράφηκε βάσει GDPR',
   'Kontakt nach DSGVO löschen': 'Διαγραφή επαφής βάσει GDPR',
   'Endgültig löschen': 'Οριστική διαγραφή',

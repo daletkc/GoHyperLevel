@@ -73,6 +73,8 @@ export default {
   'Nachricht': 'Mesaj',
   '{chars} Zeichen · {sms} SMS': '{chars} caractere · {sms} SMS',
   'Platzhalter wie {{contact.first_name}} gehen hier nicht – nur in Workflows/Kampagnen.': 'Substituenții precum {{contact.first_name}} nu funcționează aici – doar în fluxuri de lucru și campanii.',
+  'Gestaltete Vorlage: kommt formatiert an, Platzhalter werden beim Senden ausgefüllt.': 'Șablon grafic: ajunge formatat, iar variabilele se completează la trimitere.',
+  'Vorschau': 'Previzualizare',
   'Kontakt nach DSGVO gelöscht': 'Contact șters conform GDPR',
   'Kontakt nach DSGVO löschen': 'Șterge contactul conform GDPR',
   'Endgültig löschen': 'Șterge definitiv',

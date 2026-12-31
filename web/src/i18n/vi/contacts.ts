@@ -73,6 +73,8 @@ export default {
   'Nachricht': 'Tin nhắn',
   '{chars} Zeichen · {sms} SMS': '{chars} ký tự · {sms} SMS',
   'Platzhalter wie {{contact.first_name}} gehen hier nicht – nur in Workflows/Kampagnen.': 'Trình giữ chỗ như {{contact.first_name}} không dùng được ở đây – chỉ trong workflow/chiến dịch.',
+  'Gestaltete Vorlage: kommt formatiert an, Platzhalter werden beim Senden ausgefüllt.': 'Mẫu đã thiết kế: đến nơi đúng định dạng, các trường được điền khi gửi.',
+  'Vorschau': 'Xem trước',
   'Kontakt nach DSGVO gelöscht': 'Đã xóa liên hệ theo GDPR',
   'Kontakt nach DSGVO löschen': 'Xóa liên hệ theo GDPR',
   'Endgültig löschen': 'Xóa vĩnh viễn',

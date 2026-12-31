@@ -73,6 +73,8 @@ export default {
   'Nachricht': 'Mesaj',
   '{chars} Zeichen · {sms} SMS': '{chars} karakter · {sms} SMS',
   'Platzhalter wie {{contact.first_name}} gehen hier nicht – nur in Workflows/Kampagnen.': '{{contact.first_name}} gibi yer tutucular burada çalışmaz, yalnızca iş akışlarında/kampanyalarda çalışır.',
+  'Gestaltete Vorlage: kommt formatiert an, Platzhalter werden beim Senden ausgefüllt.': 'Tasarlanmış şablon: biçimlendirilmiş olarak ulaşır, yer tutucular gönderirken doldurulur.',
+  'Vorschau': 'Önizleme',
   'Kontakt nach DSGVO gelöscht': 'Kişi GDPR kapsamında silindi',
   'Kontakt nach DSGVO löschen': 'Kişiyi GDPR kapsamında sil',
   'Endgültig löschen': 'Kalıcı olarak sil',

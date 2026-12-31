@@ -79,6 +79,8 @@ export default {
   Nachricht: 'Mensaje',
   '{chars} Zeichen · {sms} SMS': '{chars} caracteres · {sms} SMS',
   'Platzhalter wie {{contact.first_name}} gehen hier nicht – nur in Workflows/Kampagnen.': 'Los marcadores como {{contact.first_name}} no funcionan aquí: solo en workflows y campañas.',
+  'Gestaltete Vorlage: kommt formatiert an, Platzhalter werden beim Senden ausgefüllt.': 'Plantilla diseñada: llega con formato y las variables se rellenan al enviar.',
+  'Vorschau': 'Vista previa',
   // GDPR erasure
   'Kontakt nach DSGVO gelöscht': 'Contacto eliminado (RGPD)',
   'Kontakt nach DSGVO löschen': 'Eliminar contacto (RGPD)',

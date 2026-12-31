@@ -73,6 +73,8 @@ export default {
   'Nachricht': 'मैसेज',
   '{chars} Zeichen · {sms} SMS': '{chars} अक्षर · {sms} SMS',
   'Platzhalter wie {{contact.first_name}} gehen hier nicht – nur in Workflows/Kampagnen.': '{{contact.first_name}} जैसे प्लेसहोल्डर यहाँ काम नहीं करते – सिर्फ़ वर्कफ़्लो/कैंपेन में।',
+  'Gestaltete Vorlage: kommt formatiert an, Platzhalter werden beim Senden ausgefüllt.': 'डिज़ाइन किया गया टेम्पलेट: यह फ़ॉर्मैट के साथ पहुँचता है और प्लेसहोल्डर भेजते समय भरे जाते हैं।',
+  'Vorschau': 'पूर्वावलोकन',
   'Kontakt nach DSGVO gelöscht': 'संपर्क GDPR के तहत हटाया गया',
   'Kontakt nach DSGVO löschen': 'संपर्क को GDPR के तहत हटाएँ',
   'Endgültig löschen': 'हमेशा के लिए हटाएँ',

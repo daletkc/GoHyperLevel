@@ -73,6 +73,8 @@ export default {
   'Nachricht': 'Message',
   '{chars} Zeichen · {sms} SMS': '{chars} caractères · {sms} SMS',
   'Platzhalter wie {{contact.first_name}} gehen hier nicht – nur in Workflows/Kampagnen.': 'Les variables comme {{contact.first_name}} ne fonctionnent pas ici – uniquement dans les workflows/campagnes.',
+  'Gestaltete Vorlage: kommt formatiert an, Platzhalter werden beim Senden ausgefüllt.': 'Modèle mis en page : il arrive formaté et les variables sont remplies à l’envoi.',
+  'Vorschau': 'Aperçu',
   'Kontakt nach DSGVO gelöscht': 'Contact supprimé conformément au RGPD',
   'Kontakt nach DSGVO löschen': 'Supprimer le contact conformément au RGPD',
   'Endgültig löschen': 'Supprimer définitivement',

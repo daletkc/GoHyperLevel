@@ -1,8 +1,9 @@
 import type { Module } from '../core/app.js';
 import { HttpError, bad, notFound, str, text, clampLimit, type Ctx } from '../core/http.js';
-import { textToHtml } from '../core/template.js';
+import { render, textToHtml } from '../core/template.js';
 import { safeEqual, token } from '../core/util.js';
-import { getContact } from '../services/contacts.js';
+import { contactVars, getContact } from '../services/contacts.js';
+import { isFullHtmlDocument } from '../services/email-render.js';
 import { deliverEmail, deliverSms, receiveMessage, sendToContact } from '../services/messaging.js';
 import { sealSettings } from '../core/secrets.js';
 import { firstSeen, inboundMessageId } from '../services/channel-kit.js';
@@ -94,12 +95,21 @@ export const conversationsModule: Module = {
       const contactId = str(ctx.body.contact_id, 'Kontakt', { required: true });
       if (!getContact(app, ctx.locationId, contactId)) throw notFound('Kontakt nicht gefunden');
       const body = str(ctx.body.body, 'Nachricht', { required: true, max: 100_000 });
+      let subject = str(ctx.body.subject, 'Betreff', { max: 300 });
+      let mailBody = body;
+      // A designed template put into the composer is a complete HTML document: it goes out as HTML, with its merge fields filled.
+      const designed = channel === 'email' && isFullHtmlDocument(body);
+      if (designed) {
+        const vars = { contact: contactVars(getContact(app, ctx.locationId, contactId)), location: app.location(ctx.locationId) };
+        mailBody = render(body, vars, { escape: true });
+        subject = render(subject, vars);
+      }
       return sendToContact(app, ctx.locationId, {
         contactId,
         channel,
-        subject: str(ctx.body.subject, 'Betreff', { max: 300 }),
-        body,
-        isHtml: !!ctx.body.isHtml,
+        subject,
+        body: mailBody,
+        isHtml: !!ctx.body.isHtml || designed,
         userId: ctx.user?.id,
         ignoreDnd: !!ctx.body.ignoreDnd,
       });

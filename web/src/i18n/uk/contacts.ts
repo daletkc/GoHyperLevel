@@ -73,6 +73,8 @@ export default {
   'Nachricht': 'Повідомлення',
   '{chars} Zeichen · {sms} SMS': '{chars} симв. · {sms} SMS',
   'Platzhalter wie {{contact.first_name}} gehen hier nicht – nur in Workflows/Kampagnen.': 'Змінні на кшталт {{contact.first_name}} тут не працюють – лише в сценаріях і кампаніях.',
+  'Gestaltete Vorlage: kommt formatiert an, Platzhalter werden beim Senden ausgefüllt.': 'Оформлений шаблон: надійде з форматуванням, поля заповняться під час надсилання.',
+  'Vorschau': 'Попередній перегляд',
   'Kontakt nach DSGVO gelöscht': 'Контакт видалено за GDPR',
   'Kontakt nach DSGVO löschen': 'Видалити контакт за GDPR',
   'Endgültig löschen': 'Видалити назавжди',

@@ -73,6 +73,8 @@ export default {
   'Nachricht': 'ข้อความ',
   '{chars} Zeichen · {sms} SMS': '{chars} ตัวอักษร · {sms} SMS',
   'Platzhalter wie {{contact.first_name}} gehen hier nicht – nur in Workflows/Kampagnen.': 'ตัวแปรอย่าง {{contact.first_name}} ใช้ที่นี่ไม่ได้ – ใช้ได้เฉพาะในเวิร์กโฟลว์และแคมเปญ',
+  'Gestaltete Vorlage: kommt formatiert an, Platzhalter werden beim Senden ausgefüllt.': 'เทมเพลตที่ออกแบบไว้: ผู้รับจะเห็นตามรูปแบบ และตัวแปรจะถูกเติมเมื่อส่ง',
+  'Vorschau': 'ตัวอย่าง',
   'Kontakt nach DSGVO gelöscht': 'ลบผู้ติดต่อตาม GDPR แล้ว',
   'Kontakt nach DSGVO löschen': 'ลบผู้ติดต่อตาม GDPR',
   'Endgültig löschen': 'ลบถาวร',

@@ -375,6 +375,15 @@ export function Contacts() {
   );
 }
 
+/** Fills {{contact.*}} and {{location.*}}; a field without a value or fallback stays visible so it can be fixed. */
+function fillFields(text: string, data: Record<string, any>, escape = false) {
+  return text.replace(/\{\{\s*(contact|location)\.(\w+)\s*(?:\|([^}]*))?\}\}/g, (m, scope: string, key: string, fallback?: string) => {
+    const v = String(data[scope]?.[key] || (fallback ?? '').trim());
+    if (!v) return fallback === undefined ? m : '';
+    return escape ? v.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;') : v;
+  });
+}
+
 export function Composer({ contact, onSent, templates, chat, addon, extra, initial, draft }: { contact: any; onSent: () => void; templates?: any[]; chat?: boolean; addon?: (a: { channel: string; setDraft: (body: string, subject?: string) => void }) => ReactNode; extra?: ExtraChannel[]; initial?: string; draft?: ComposerDraft }) {
   const t = useT('contacts');
   // An SMS/WhatsApp draft (agent, MCP) opens in its channel when that channel is offered here (MsgDrafts.tsx).
@@ -384,6 +393,12 @@ export function Composer({ contact, onSent, templates, chat, addon, extra, initi
   const ext = extra?.find((x) => x.key === channel);
   const [subject, setSubject] = useState('');
   const [body, setBody] = useState('');
+  // An HTML template is shown as the mail will look, not as code; "Bearbeiten" opens the code.
+  const [isHtml, setIsHtml] = useState(false);
+  const [editCode, setEditCode] = useState(false);
+  const location = useLoad(() => api.get<any>('/api/location').catch(() => undefined), []).data;
+  const designed = /^\s*(<!doctype html|<html[\s>])/i.test(body);
+  const preview = channel === 'email' && !!body && (designed || isHtml);
   // A new draft fills the composer only when nothing of one's own is typed, else it is offered (useDraftFill). A WhatsApp draft
   // in the open WhatsApp tab is the panel's business; with another module's tab open its text is unknown, so it only offers.
   const fill = useDraftFill(draftOk && !(ext && draft!.channel === channel) ? draft : undefined, ext ? ' ' : body, (d) => {
@@ -394,7 +409,7 @@ export function Composer({ contact, onSent, templates, chat, addon, extra, initi
   const tpl = (templates ?? []).filter((x) => x.channel === channel);
   const send = async () => {
     setBusy(true);
-    const r = await act(() => api.post('/api/messages', { contact_id: contact.id, channel, subject, body, ignoreDnd: contact.dnd && channel !== 'chat' ? confirmAsk(t('Kontakt hat „Nicht stören“. Trotzdem senden?')) : false }));
+    const r = await act(() => api.post('/api/messages', { contact_id: contact.id, channel, subject, body, isHtml: (channel === 'email' && isHtml) || undefined, ignoreDnd: contact.dnd && channel !== 'chat' ? confirmAsk(t('Kontakt hat „Nicht stören“. Trotzdem senden?')) : false }));
     setBusy(false);
     if (r) {
       if (r.status === 'failed') toast(t('Nicht gesendet: {error}', { error: r.error }));
@@ -404,6 +419,8 @@ export function Composer({ contact, onSent, templates, chat, addon, extra, initi
       }
       setBody('');
       setSubject('');
+      setIsHtml(false);
+      setEditCode(false);
       onSent();
     }
   };
@@ -422,8 +439,13 @@ export function Composer({ contact, onSent, templates, chat, addon, extra, initi
               onChange={(v) => {
                 const hit = tpl.find((x) => x.id === v);
                 if (hit) {
-                  setSubject(hit.subject);
-                  setBody(hit.body);
+                  // A designed template is filled by the server when sent; other templates are filled here, to be read and edited.
+                  const full = /^\s*(<!doctype html|<html[\s>])/i.test(hit.body);
+                  const data = { contact, location };
+                  setSubject(full ? hit.subject : fillFields(hit.subject, data));
+                  setBody(full ? hit.body : fillFields(hit.body, data, !!hit.is_html));
+                  setIsHtml(channel === 'email' && !!hit.is_html && !full);
+                  setEditCode(false);
                 }
               }}
             />
@@ -433,10 +455,23 @@ export function Composer({ contact, onSent, templates, chat, addon, extra, initi
       </div>
       {channel === 'email' && <Input value={subject} onChange={setSubject} placeholder={t('Betreff')} aria-label={t('Betreff')} />}
       {ext?.render(onSent, draft?.channel === channel ? draft : undefined)}
-      {!ext && <Textarea value={body} onChange={setBody} placeholder={channel === 'chat' ? t('Antwort im Website-Chat') : channel === 'email' ? t('Nachricht an {to}', { to: contact.email || t('(keine E-Mail)') }) : t('SMS an {to}', { to: contact.phone || t('(keine Nummer)') })} aria-label={t('Nachricht')} rows={4} />}
+      {!ext && preview && (
+        <>
+          <div className="row" style={{ justifyContent: 'flex-end' }}>
+            <button type="button" className="btn small secondary" aria-pressed={editCode} onClick={() => setEditCode(!editCode)}>
+              {editCode ? t('Vorschau') : t('Bearbeiten')}
+            </button>
+            <button type="button" className="btn small secondary" onClick={() => (setBody(''), setSubject(''), setIsHtml(false), setEditCode(false))}>
+              {t('Entfernen')}
+            </button>
+          </div>
+          {!editCode && <iframe title={t('Vorschau')} sandbox="" srcDoc={fillFields(body, { contact, location }, true)} style={{ width: '100%', height: 320, border: '1px solid var(--line)', borderRadius: 8, background: '#fff' }} />}
+        </>
+      )}
+      {!ext && (!preview || editCode) && <Textarea value={body} onChange={(v: string) => (setBody(v), v || setIsHtml(false))} placeholder={channel === 'chat' ? t('Antwort im Website-Chat') : channel === 'email' ? t('Nachricht an {to}', { to: contact.email || t('(keine E-Mail)') }) : t('SMS an {to}', { to: contact.phone || t('(keine Nummer)') })} aria-label={t('Nachricht')} rows={preview ? 10 : 4} />}
       {!ext && <div className="row" style={{ justifyContent: 'space-between', alignItems: 'center' }}>
         {/* the placeholder warning only when someone actually types one */}
-        <small className="muted">{channel === 'sms' ? t('{chars} Zeichen · {sms} SMS', { chars: body.length, sms: Math.max(1, Math.ceil(body.length / 160)) }) : body.includes('{{') ? t('Platzhalter wie {{contact.first_name}} gehen hier nicht – nur in Workflows/Kampagnen.') : null}</small>
+        <small className="muted">{channel === 'sms' ? t('{chars} Zeichen · {sms} SMS', { chars: body.length, sms: Math.max(1, Math.ceil(body.length / 160)) }) : channel === 'email' && designed ? t('Gestaltete Vorlage: kommt formatiert an, Platzhalter werden beim Senden ausgefüllt.') : body.includes('{{') ? t('Platzhalter wie {{contact.first_name}} gehen hier nicht – nur in Workflows/Kampagnen.') : null}</small>
         <button className="btn" disabled={!body || busy} onClick={send}>
           {t('Senden')}
         </button>

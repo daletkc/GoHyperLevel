@@ -73,6 +73,8 @@ export default {
   'Nachricht': 'Zpráva',
   '{chars} Zeichen · {sms} SMS': 'Znaky: {chars} · {sms} SMS',
   'Platzhalter wie {{contact.first_name}} gehen hier nicht – nur in Workflows/Kampagnen.': 'Zástupné symboly jako {{contact.first_name}} zde nefungují – jen ve workflow a kampaních.',
+  'Gestaltete Vorlage: kommt formatiert an, Platzhalter werden beim Senden ausgefüllt.': 'Grafická šablona: dorazí naformátovaná a zástupné symboly se vyplní při odeslání.',
+  'Vorschau': 'Náhled',
   'Kontakt nach DSGVO gelöscht': 'Kontakt vymazán podle GDPR',
   'Kontakt nach DSGVO löschen': 'Vymazat kontakt podle GDPR',
   'Endgültig löschen': 'Trvale smazat',

@@ -73,6 +73,8 @@ export default {
   'Nachricht': 'پیام',
   '{chars} Zeichen · {sms} SMS': '{chars} نویسه · {sms} SMS',
   'Platzhalter wie {{contact.first_name}} gehen hier nicht – nur in Workflows/Kampagnen.': 'متغیرهایی مانند {{contact.first_name}} اینجا کار نمی‌کنند – فقط در گردش‌کارها/کمپین‌ها.',
+  'Gestaltete Vorlage: kommt formatiert an, Platzhalter werden beim Senden ausgefüllt.': 'قالب طراحی‌شده: با قالب‌بندی می‌رسد و جای‌نگهدارها هنگام ارسال پر می‌شوند.',
+  'Vorschau': 'پیش‌نمایش',
   'Kontakt nach DSGVO gelöscht': 'مخاطب طبق GDPR حذف شد',
   'Kontakt nach DSGVO löschen': 'حذف مخاطب طبق GDPR',
   'Endgültig löschen': 'حذف دائمی',

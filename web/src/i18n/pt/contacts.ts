@@ -73,6 +73,8 @@ export default {
   'Nachricht': 'Mensagem',
   '{chars} Zeichen · {sms} SMS': '{chars} caracteres · {sms} SMS',
   'Platzhalter wie {{contact.first_name}} gehen hier nicht – nur in Workflows/Kampagnen.': 'Marcadores como {{contact.first_name}} não funcionam aqui – só em workflows/campanhas.',
+  'Gestaltete Vorlage: kommt formatiert an, Platzhalter werden beim Senden ausgefüllt.': 'Modelo desenhado: chega formatado e as variáveis são preenchidas no envio.',
+  'Vorschau': 'Pré-visualização',
   'Kontakt nach DSGVO gelöscht': 'Contato excluído conforme a LGPD',
   'Kontakt nach DSGVO löschen': 'Excluir contato conforme a LGPD',
   'Endgültig löschen': 'Excluir definitivamente',

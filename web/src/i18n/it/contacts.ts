@@ -73,6 +73,8 @@ export default {
   'Nachricht': 'Messaggio',
   '{chars} Zeichen · {sms} SMS': '{chars} caratteri · {sms} SMS',
   'Platzhalter wie {{contact.first_name}} gehen hier nicht – nur in Workflows/Kampagnen.': 'I segnaposto come {{contact.first_name}} qui non funzionano: solo in workflow/campagne.',
+  'Gestaltete Vorlage: kommt formatiert an, Platzhalter werden beim Senden ausgefüllt.': 'Modello grafico: arriva formattato e i segnaposto vengono compilati all’invio.',
+  'Vorschau': 'Anteprima',
   'Kontakt nach DSGVO gelöscht': 'Contatto cancellato ai sensi del GDPR',
   'Kontakt nach DSGVO löschen': 'Cancella contatto (GDPR)',
   'Endgültig löschen': 'Elimina definitivamente',

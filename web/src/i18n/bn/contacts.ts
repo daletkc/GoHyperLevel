@@ -73,6 +73,8 @@ export default {
   'Nachricht': 'মেসেজ',
   '{chars} Zeichen · {sms} SMS': '{chars} অক্ষর · {sms} SMS',
   'Platzhalter wie {{contact.first_name}} gehen hier nicht – nur in Workflows/Kampagnen.': '{{contact.first_name}}-এর মতো প্লেসহোল্ডার এখানে কাজ করে না – শুধু ওয়ার্কফ্লো/ক্যাম্পেইনে।',
+  'Gestaltete Vorlage: kommt formatiert an, Platzhalter werden beim Senden ausgefüllt.': 'ডিজাইন করা টেমপ্লেট: ফরম্যাটসহ পৌঁছায়, পাঠানোর সময় প্লেসহোল্ডার পূরণ হয়।',
+  'Vorschau': 'প্রিভিউ',
   'Kontakt nach DSGVO gelöscht': 'কন্টাক্ট GDPR অনুযায়ী মোছা হয়েছে',
   'Kontakt nach DSGVO löschen': 'GDPR অনুযায়ী কন্টাক্ট মুছুন',
   'Endgültig löschen': 'স্থায়ীভাবে মুছুন',

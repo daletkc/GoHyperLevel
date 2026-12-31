@@ -11,6 +11,10 @@ production deploy; 1.1.0 starts the next line. The Android app keeps its own ver
   frame. Off by default and ignored outside demo mode, so an instance with real data stays unframeable
   ([docs/demo-mode.md](docs/demo-mode.md#showing-the-demo-inside-another-site)).
 
+### Fixed
+
+- An HTML e-mail template inserted into the message composer is sent as formatted mail, not as code: placeholders are filled, the composer shows a preview (with *Edit* and *Remove*), and plain templates get their contact fields filled on insert.
+
 ## [1.1.2] – 2026-12-27
 
 ### Security

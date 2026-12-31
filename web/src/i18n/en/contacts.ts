@@ -79,6 +79,8 @@ export default {
   Nachricht: 'Message',
   '{chars} Zeichen · {sms} SMS': '{chars} characters · {sms} SMS',
   'Platzhalter wie {{contact.first_name}} gehen hier nicht – nur in Workflows/Kampagnen.': 'Placeholders like {{contact.first_name}} do not work here – only in workflows/campaigns.',
+  'Gestaltete Vorlage: kommt formatiert an, Platzhalter werden beim Senden ausgefüllt.': 'Designed template: it arrives formatted and placeholders are filled in when you send.',
+  'Vorschau': 'Preview',
   // GDPR erasure
   'Kontakt nach DSGVO gelöscht': 'Contact erased (GDPR)',
   'Kontakt nach DSGVO löschen': 'Erase contact (GDPR)',

@@ -73,6 +73,8 @@ export default {
   'Nachricht': '訊息',
   '{chars} Zeichen · {sms} SMS': '{chars} 個字元 · {sms} 則 SMS',
   'Platzhalter wie {{contact.first_name}} gehen hier nicht – nur in Workflows/Kampagnen.': '{{contact.first_name}} 之類的變數在此無效 – 僅適用於工作流程/行銷活動。',
+  'Gestaltete Vorlage: kommt formatiert an, Platzhalter werden beim Senden ausgefüllt.': '設計範本：依格式送達，預留位置會在傳送時填入。',
+  'Vorschau': '預覽',
   'Kontakt nach DSGVO gelöscht': '聯絡人已依 GDPR 刪除',
   'Kontakt nach DSGVO löschen': '依 GDPR 刪除聯絡人',
   'Endgültig löschen': '永久刪除',
