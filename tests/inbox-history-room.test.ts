@@ -22,4 +22,9 @@ describe('conversation history room', () => {
     expect(css).toMatch(/\.inbox \.thread > \.msgs \{ flex: 1 1 0; min-height: 80px; \}/);
     expect(css).toMatch(/\.inbox \.thread > \* \{ flex-shrink: 0; \}/);
   });
+
+  it('keeps both rows single beside the AI panel on 1366-class laptops', () => {
+    expect(css).toContain('@media (min-width: 1200px) and (max-width: 1439.98px)');
+    expect(css).toContain("[data-tour='mail-archive']) { font-size: 0;");
+  });
 });

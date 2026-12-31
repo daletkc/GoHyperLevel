@@ -63,3 +63,12 @@
   :root .inbox.tx:has(> .ai-panel) .reply-dock { padding-inline: 8px; gap: 6px; }
   :root .inbox.tx:has(> .ai-panel) .reply-dock .mbx-actions > .muted { display: none; }
 }
+/* 1366-class laptops with the AI panel open: owner/status and the reply actions each keep to one row, so the history keeps 20 lines */
+@media (min-width: 1200px) and (max-width: 1439.98px) {
+  :root .inbox.tx:has(> .ai-panel) { grid-template-columns: 150px 236px minmax(0, 1fr) 216px; }
+  :root .inbox.tx:has(> .ai-panel) .tx-bar { gap: 4px; }
+  :root .inbox.tx:has(> .ai-panel) .tx-bar select { max-width: 106px; }
+  :root .inbox.tx:has(> .ai-panel) .tx-bar select:not([id]) { max-width: 106px; }
+  :root .inbox.tx:has(> .ai-panel) .tx-bar .tx-seg button { padding-inline: 6px; }
+  :root .inbox.tx:has(> .ai-panel) .reply-dock :is(.tx-addnote, [data-tour='mail-archive']) { font-size: 0; gap: 0; padding-inline: 9px; }
+}

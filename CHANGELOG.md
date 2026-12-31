@@ -7,6 +7,7 @@ production deploy; 1.1.0 starts the next line. The Android app keeps its own ver
 ## [Unreleased]
 
 ### Fixed
+- Conversations: on 1366-class laptops with the AI panel open, owner/status and the reply actions each stay on one row, so the history shows more than 20 lines.
 - **Conversations showed only a line or two of the history on a laptop:** an open conversation now gives its height to the messages
   (more than 20 lines on a 1366 × 768 window). The reply box opens with *Reply*, the `r` key or a waiting draft; reply, internal note and
   mailbox reply share one row, the header and the status controls are tighter, and the side columns are narrower on laptop widths.

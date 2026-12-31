@@ -621,7 +621,7 @@ export function MailThreadPanel({ conversationId, contact, messages, onChanged }
             ))}
             {modifiable.length > 0 && (
               <>
-                <button className="btn small secondary" data-tour="mail-archive" onClick={() => run(() => api.post(`/api/mail/conversations/${conversationId}/archive`, { archive: !data.archived }), data.archived ? tx('Zurück im Posteingang') : tx('Archiviert'))}>
+                <button className="btn small secondary" data-tour="mail-archive" title={data.archived ? tx('Zurück in den Posteingang') : tx('Archivieren')} onClick={() => run(() => api.post(`/api/mail/conversations/${conversationId}/archive`, { archive: !data.archived }), data.archived ? tx('Zurück im Posteingang') : tx('Archiviert'))}>
                   <Icon name="archive" size={14} /> {data.archived ? tx('Zurück in den Posteingang') : tx('Archivieren')}
                 </button>
                 <details className="mbx-labels" data-tour="mail-labels">
