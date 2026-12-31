@@ -305,3 +305,17 @@ canvas, .cv-wrap { touch-action: none; }
 @media (min-width: 720px) and (max-height: 899.98px) {
   :root .inbox .reply-dock .tx-addnote { font-size: 13px; }
 }
+/* mailbox actions flow in the same row as Reply and the note until a mailbox reply is open */
+.reply-dock .mbx-thread:not(:has(.mbx-reply)), .reply-dock .mbx-thread:not(:has(.mbx-reply)) > .mbx-actions { display: contents; }
+/* laptop widths with the AI panel open: four columns share the screen, so the side columns give way and the rows stay single */
+@media (min-width: 1200px) and (max-width: 1599.98px) {
+  :root .inbox.tx:has(> .ai-panel) { grid-template-columns: 170px 240px minmax(0, 1fr) 230px; }
+  :root .inbox.tx:has(> .ai-panel) .thread > .row:first-child > .grow { flex-basis: 90px; }
+  :root .inbox.tx:has(> .ai-panel) .thread > .row:first-child .btn { padding-inline: 6px; font-size: 12px; }
+  :root .inbox.tx:has(> .ai-panel) .tx-bar { padding-inline: 8px; }
+  :root .inbox.tx:has(> .ai-panel) .tx-bar select { max-width: 118px; }
+  :root .inbox.tx:has(> .ai-panel) .tx-bar select:not([id]) { max-width: 130px; }
+  :root .inbox.tx:has(> .ai-panel) .tx-bar :is(.tx-field > .tx-btn, [data-tour='inbox-snooze'] button[aria-expanded]) { font-size: 0; gap: 0; }
+  :root .inbox.tx:has(> .ai-panel) .reply-dock { padding-inline: 8px; gap: 6px; }
+  :root .inbox.tx:has(> .ai-panel) .reply-dock .mbx-actions > .muted { display: none; }
+}
