@@ -7,7 +7,7 @@ const read = (p: string) => readFileSync(new URL(`../web/src/${p}`, import.meta.
 
 describe('conversation history room', () => {
   const page = read('pages/Conversations.tsx');
-  const css = read('ios/ios.css');
+  const css = read('pages/conversations.css');
 
   it('keeps the composer mounted but closed until Reply, the r key or a waiting draft opens it', () => {
     expect(page).toContain("className={`composer-slot${writing ? '' : ' closed'}`}");

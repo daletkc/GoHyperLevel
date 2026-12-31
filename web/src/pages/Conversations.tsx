@@ -19,6 +19,7 @@ import { publishSelection } from '../xr/selection';
 import { DRAFT_CHANNELS, DraftBubbleActions, pendingDraft } from './MsgDrafts';
 import { Slot } from '../slots';
 import { BulkBar, CollisionBanner, type FeedItem, NoteComposer, RowMeta, ShortcutHelp, ThreadBar, TimelineEntry, ViewRail, initialView, mergeFeed, rememberView, useInboxShortcuts, useTeamInbox } from './TeamInboxKit';
+import './conversations.css';
 
 const { TeamInboxModal } = lazyPages(() => import('./TeamInboxSettings'), 'TeamInboxModal');
 
