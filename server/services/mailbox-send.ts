@@ -1,7 +1,8 @@
 import type { App } from '../core/app.js';
-import { HttpError, bad, notFound, str } from '../core/http.js';
+import { HttpError, bad, notFound, str, type Ctx } from '../core/http.js';
 import { id, now } from '../core/util.js';
 import { getContact, logActivity, upsertContact } from './contacts.js';
+import { mayUseMailbox, visibleMailboxes } from './mailbox-access.js';
 import { getOrCreateConversation } from './messaging.js';
 import { EMAIL, MailError, appendReference, canSend, composeBody, newMessageId, oneLine, parseAddresses, replySubject, sameAddress, withSignature, type MailAddress, type OutgoingMail, type SentRef } from './mailbox-kit.js';
 import { apiFor, externalId, getMap, getMailbox, refreshPreview, saveMap, type MailboxRow, type MapRow } from './mailbox-sync.js';
@@ -188,9 +189,7 @@ function record(app: App, mb: MailboxRow, actor: Actor, p: Prepared, ref: SentRe
   const contactId = contactFor(app, mb, actor, p);
   const conversationId = getOrCreateConversation(app, actor.locationId, contactId);
   const at = now();
-  db.insert('messages', {
-    id: messageId,
-    location_id: actor.locationId,
+  const row = {
     conversation_id: conversationId,
     contact_id: contactId,
     channel: 'email',
@@ -203,8 +202,10 @@ function record(app: App, mb: MailboxRow, actor: Actor, p: Prepared, ref: SentRe
     provider_id: ref.internetId ? `<${ref.internetId}>` : null,
     user_id: actor.userId,
     external_id: externalId(mb.id, ref.id),
-    created_at: at,
-  });
+  };
+  // A mail from the contact page is already queued under this id (services/messaging.ts `deliver`).
+  if (db.get('SELECT 1 AS x FROM messages WHERE id = ?', messageId)) db.update('messages', messageId, row, actor.locationId);
+  else db.insert('messages', { id: messageId, location_id: actor.locationId, ...row, created_at: at });
   refreshPreview(app, conversationId);
   saveMap(app, {
     mailbox_id: mb.id,
@@ -240,7 +241,7 @@ export interface SendResult {
 }
 
 /** Sends now, or stores the mail for `send_at` (the background job sends it). */
-export async function sendMail(app: App, mb: MailboxRow, actor: Actor, input: MailInput): Promise<SendResult> {
+export async function sendMail(app: App, mb: MailboxRow, actor: Actor, input: MailInput, queuedId?: string): Promise<SendResult> {
   needSend(mb);
   const prepared = prepareMail(app, mb, actor, input);
   if (input.send_at !== undefined && input.send_at !== null && input.send_at !== '') {
@@ -254,7 +255,7 @@ export async function sendMail(app: App, mb: MailboxRow, actor: Actor, input: Ma
   }
   // Opt-in per mailbox (and the sub-account's own switch): the same pixel and tracked links as campaign mail, through the
   // tracking module's hook. The message id is chosen up front because the pixel and the links carry it.
-  const messageId = id();
+  const messageId = queuedId ?? id();
   const mail = outgoing(app, mb, prepared);
   if (mb.track_engagement && input.track !== false && app.services.instrumentEmail) {
     mail.html = app.services.instrumentEmail({ locationId: actor.locationId, messageId, contactId: prepared.contactId ?? '', html: mail.html });
@@ -282,6 +283,27 @@ export async function sendRaw(app: App, mb: MailboxRow, mail: { to: string; subj
     messageId: mb.provider === 'google' ? newMessageId(own(mb)) : undefined,
   });
   return { providerId: ref.internetId ? `<${ref.internetId}>` : ref.id };
+}
+
+/**
+ * The mailbox a person's one-off mail from the contact page goes out through: one they connected themselves and may send
+ * with here (the one with their own address first). None = the sub-account's e-mail provider, as before.
+ */
+export function ownSendingMailbox(app: App, who: Pick<Ctx, 'locationId' | 'user' | 'via'>): MailboxRow | undefined {
+  const user = who.user;
+  if (!user) return undefined;
+  const mine = visibleMailboxes(app, who).filter((mb) => mb.enabled && mb.owner_user_id === user.id && mayUseMailbox(who, mb, 'send'));
+  return mine.find((mb) => sameAddress(own(mb), user.email)) ?? mine[0];
+}
+
+/** Sends the queued contact page mail through that mailbox, with its signature. */
+export async function sendFromContactPage(app: App, mb: MailboxRow, actor: Actor, input: MailInput, messageId: string) {
+  try {
+    return await sendMail(app, mb, actor, input, messageId);
+  } catch (e) {
+    if (e instanceof MailError && e.unknownOutcome) throw new Error(`${e.message.slice(0, 160)} – ${MAYBE_SENT}`);
+    throw e;
+  }
 }
 
 // --- scheduled send ------------------------------------------------------------------------------------

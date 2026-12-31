@@ -6,6 +6,7 @@ import { getContact } from '../services/contacts.js';
 import { deliverEmail, deliverSms, receiveMessage, sendToContact } from '../services/messaging.js';
 import { sealSettings } from '../core/secrets.js';
 import { firstSeen, inboundMessageId } from '../services/channel-kit.js';
+import { ownSendingMailbox, sendFromContactPage } from '../services/mailbox-send.js';
 
 export const conversationsModule: Module = {
   name: 'conversations',
@@ -94,12 +95,17 @@ export const conversationsModule: Module = {
       const contactId = str(ctx.body.contact_id, 'Kontakt', { required: true });
       if (!getContact(app, ctx.locationId, contactId)) throw notFound('Kontakt nicht gefunden');
       const body = str(ctx.body.body, 'Nachricht', { required: true, max: 100_000 });
+      // "fromMailbox" is what the contact page asks for; API keys, MCP, workflows and campaigns never use it.
+      const mailbox = channel === 'email' && ctx.body.fromMailbox ? ownSendingMailbox(app, ctx) : undefined;
+      const subject = str(ctx.body.subject, 'Betreff', { max: 300 });
+      const isHtml = !!ctx.body.isHtml;
       return sendToContact(app, ctx.locationId, {
+        deliver: mailbox && ((mail) => sendFromContactPage(app, mailbox, { locationId: ctx.locationId, userId: ctx.user!.id }, { to: mail.to, subject, body: mail.body, html: isHtml, contact_id: contactId }, mail.messageId)),
         contactId,
         channel,
-        subject: str(ctx.body.subject, 'Betreff', { max: 300 }),
+        subject,
         body,
-        isHtml: !!ctx.body.isHtml,
+        isHtml,
         userId: ctx.user?.id,
         ignoreDnd: !!ctx.body.ignoreDnd,
       });

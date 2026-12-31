@@ -6,6 +6,11 @@ production deploy; 1.1.0 starts the next line. The Android app keeps its own ver
 
 ## [Unreleased]
 
+### Fixed
+- **E-mail from the contact page now carries your signature:** if you connected a mailbox that may send, the *E-Mail* tab of a contact
+  sends from it, with its signature and without the company footer and unsubscribe link, and files the mail in the conversation. Do not
+  disturb and the consent check apply as before. Without an own mailbox, and for SMS, campaigns, workflows and the API, nothing changes.
+
 ### Added
 - **Show the public demo inside another site:** `PGHL_DEMO_EMBED_ORIGINS` names the https sites that may show a demo instance in a
   frame. Off by default and ignored outside demo mode, so an instance with real data stays unframeable

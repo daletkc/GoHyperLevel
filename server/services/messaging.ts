@@ -147,6 +147,11 @@ export interface SendInput {
    * before the person has consented (§ 25 TDDDG). Otherwise the sub-account's tracking settings decide (modules/tracking.ts).
    */
   track?: boolean;
+  /**
+   * E-mail only: sends this one mail instead of the sub-account's provider, after the same checks (a one-off mail from the
+   * sender's own connected mailbox). It takes over the message row `messageId`; no company footer, no unsubscribe link.
+   */
+  deliver?: (mail: { messageId: string; to: string; body: string }) => Promise<unknown>;
 }
 
 /** Mails of these sources are bulk mail: Gmail and Yahoo expect List-Unsubscribe (one-click) on them. */
@@ -206,6 +211,13 @@ export async function sendToContact(app: App, locationId: string, input: SendInp
     let res: { status: string; providerId?: string };
     if (input.channel === 'email') {
       if (!contact.email) return fail('Kontakt hat keine E-Mail-Adresse');
+      if (input.deliver) {
+        const gated: string | undefined = app.services.usageGate?.(locationId, 'email');
+        if (gated) return fail(gated);
+        // The mailbox records the message and the timeline entry itself.
+        await input.deliver({ messageId: msg.id, to: contact.email, body });
+        return { ...msg, status: 'sent' };
+      }
       const unsub = `${app.baseUrl()}/u/${contact.id}/${unsubscribeToken(app, contact.id)}`;
       const prefs: string = bulk ? (app.services.consent?.footerPrefsUrl?.(locationId, contact.id) ?? '') : '';
       // Service mails (invoice, appointment, SEPA, the double opt-in mail …) are no advertising: no "Abmelden" in the footer.

@@ -375,7 +375,7 @@ export function Contacts() {
   );
 }
 
-export function Composer({ contact, onSent, templates, chat, addon, extra, initial, draft }: { contact: any; onSent: () => void; templates?: any[]; chat?: boolean; addon?: (a: { channel: string; setDraft: (body: string, subject?: string) => void }) => ReactNode; extra?: ExtraChannel[]; initial?: string; draft?: ComposerDraft }) {
+export function Composer({ contact, onSent, templates, chat, addon, extra, initial, draft, fromMailbox }: { /** E-mails go out from the writer's own connected mailbox, if they have one. */ fromMailbox?: boolean; contact: any; onSent: () => void; templates?: any[]; chat?: boolean; addon?: (a: { channel: string; setDraft: (body: string, subject?: string) => void }) => ReactNode; extra?: ExtraChannel[]; initial?: string; draft?: ComposerDraft }) {
   const t = useT('contacts');
   // An SMS/WhatsApp draft (agent, MCP) opens in its channel when that channel is offered here (MsgDrafts.tsx).
   const draftOk = !!draft && (draft.channel === 'sms' || !!extra?.some((x) => x.key === draft.channel));
@@ -394,7 +394,7 @@ export function Composer({ contact, onSent, templates, chat, addon, extra, initi
   const tpl = (templates ?? []).filter((x) => x.channel === channel);
   const send = async () => {
     setBusy(true);
-    const r = await act(() => api.post('/api/messages', { contact_id: contact.id, channel, subject, body, ignoreDnd: contact.dnd && channel !== 'chat' ? confirmAsk(t('Kontakt hat „Nicht stören“. Trotzdem senden?')) : false }));
+    const r = await act(() => api.post('/api/messages', { contact_id: contact.id, channel, subject, body, fromMailbox, ignoreDnd: contact.dnd && channel !== 'chat' ? confirmAsk(t('Kontakt hat „Nicht stören“. Trotzdem senden?')) : false }));
     setBusy(false);
     if (r) {
       if (r.status === 'failed') toast(t('Nicht gesendet: {error}', { error: r.error }));
@@ -688,7 +688,7 @@ export function ContactDetail({ id }: { id: string }) {
                     ))}
                     {!msgs.data?.length && <p className="muted">{t('Noch keine Nachrichten.')}</p>}
                   </div>
-                  {meta.ready && <Composer key={c.id} contact={c} onSent={() => (msgs.reload(), reload())} templates={templates.data} extra={meta.extra} initial={meta.initial} addon={(a) => <AiComposerAddon contactId={c.id} {...a} />} />}
+                  {meta.ready && <Composer key={c.id} fromMailbox contact={c} onSent={() => (msgs.reload(), reload())} templates={templates.data} extra={meta.extra} initial={meta.initial} addon={(a) => <AiComposerAddon contactId={c.id} {...a} />} />}
                 </>
               )}
               {tab === 'notes' && <NotesPanel contactId={id} onChanged={reload} />}

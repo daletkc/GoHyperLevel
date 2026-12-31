@@ -145,6 +145,10 @@ or expired grant stops the mailbox and shows **neu verbinden**; the background j
 
 ## Sending and drafts
 
+From a contact: an e-mail typed on the contact page goes out from your own connected mailbox (if you connected one that may
+send), with its signature and without the company footer and unsubscribe link, and is filed in the conversation. Do not disturb
+and the consent check apply. Without an own mailbox the sub-account's e-mail provider sends it.
+
 From a conversation: **Per Postfach antworten** (mailbox picker, To/Cc/Bcc, subject, text, attachments, signature, *Später
 senden*, *Als Entwurf speichern*). The answer
 
