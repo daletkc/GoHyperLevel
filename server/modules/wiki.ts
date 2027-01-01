@@ -132,7 +132,7 @@ export const wikiModule: Module = {
       access,
       page_count: Number(db.get<{ n: number }>('SELECT COUNT(*) AS n FROM wiki_pages WHERE space_id = ? AND trashed_at IS NULL', s.id)?.n ?? 0),
     });
-    const render = (p: PageRow, access: SpaceAccess) => renderMarkdown(p.body, { interactive: access !== 'view', baseLevel: 2 });
+    const render = (p: PageRow, access: SpaceAccess) => renderMarkdown(p.body, { interactive: access !== 'view', baseLevel: 2, embeds: true });
     const pageOut = (ctx: Ctx, p: PageRow, s: SpaceRow, access: SpaceAccess, full = true) => {
       const base = {
         id: p.id,
@@ -269,7 +269,7 @@ export const wikiModule: Module = {
 
     router.post('/api/wiki/render', 'location', (ctx) => {
       quiet(ctx);
-      const r = renderMarkdown(cleanBody(ctx.body?.body ?? ''), { baseLevel: 2 });
+      const r = renderMarkdown(cleanBody(ctx.body?.body ?? ''), { baseLevel: 2, embeds: true });
       return { html: r.html, toc: r.toc };
     });
     router.post('/api/wiki/cards', 'location', async (ctx) => {
@@ -505,7 +505,7 @@ export const wikiModule: Module = {
       const { page, access } = loadPage(app, ctx, ctx.params.id);
       const v = db.get<any>('SELECT * FROM wiki_versions WHERE id = ? AND page_id = ?', ctx.params.vid, page.id);
       if (!v) throw notFound('Version nicht gefunden');
-      const r = renderMarkdown(v.body, { baseLevel: 2 });
+      const r = renderMarkdown(v.body, { baseLevel: 2, embeds: true });
       return {
         id: v.id,
         rev: v.rev,

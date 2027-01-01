@@ -38,6 +38,7 @@ h1.title{margin:0 0 4px;font-size:clamp(26px,4vw,34px);line-height:1.2}.meta{col
 .wk-chip,.wk-mention,.wk-pagelink{background:color-mix(in srgb,var(--brand) 12%,transparent);border-radius:6px;padding:1px 7px;font-size:.92em}
 .wk-card{margin:12px 0}.wk-card .wk-chip{display:inline-block;padding:6px 12px}
 .foot{text-align:center;color:var(--muted);font-size:13px;margin-top:26px}.foot a{color:var(--muted)}
+.wk-videos{display:flex;flex-wrap:wrap;gap:12px;margin:0 0 14px}.wk-videos .wk-video{flex:1 1 300px;margin:0}.wk-video{aspect-ratio:16/9;margin:0 0 14px;background:#000}.wk-video iframe{display:block;width:100%;height:100%;border:0}
 @media (max-width:560px){article{padding:20px 18px}main{padding:18px 12px 40px}}
 @media print{body{background:#fff}header,.foot{display:none}article{border:0;padding:0}}
 `;
@@ -56,7 +57,7 @@ export function publicPage(o: { title: string; html: string; brand: string; upda
       'cache-control': 'no-store',
       'referrer-policy': 'no-referrer',
       'x-robots-tag': 'noindex, nofollow',
-      'content-security-policy': "default-src 'none'; img-src 'self' https: data:; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
+      'content-security-policy': "default-src 'none'; img-src 'self' https: data:; style-src 'unsafe-inline'; frame-src https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
     },
     body: doc,
   };
@@ -82,14 +83,14 @@ export const wikiPublicModule: Module = {
       const hit = shared(ctx.params.token);
       if (!hit) return publicPage({ title: 'Link ungültig', html: '<p>Dieser Link ist abgelaufen oder wurde widerrufen.</p>', brand: brand(), updated: '', status: 404 });
       db.run('UPDATE wiki_shares SET views = views + 1, last_used_at = ? WHERE id = ?', now(), hit.share.id);
-      const r = renderMarkdown(hit.page.body, { publicView: true, baseLevel: 2 });
+      const r = renderMarkdown(hit.page.body, { publicView: true, baseLevel: 2, embeds: true });
       return publicPage({ title: hit.page.title, html: r.html, brand: brand(), updated: day(hit.page.updated_at, hit.page.location_id), pdfUrl: `/api/public/wiki/${ctx.params.token}/pdf` });
     });
 
     router.get('/api/public/wiki/:token', 'public', (ctx) => {
       const hit = shared(ctx.params.token);
       if (!hit) throw notFound('Link ungültig oder widerrufen');
-      const r = renderMarkdown(hit.page.body, { publicView: true, baseLevel: 2 });
+      const r = renderMarkdown(hit.page.body, { publicView: true, baseLevel: 2, embeds: true });
       return { title: hit.page.title, html: r.html, toc: r.toc, updated_at: hit.page.updated_at };
     });
 

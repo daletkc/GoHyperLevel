@@ -25,6 +25,11 @@
 .wk-prose pre.wk-code { background: color-mix(in srgb, var(--text) 7%, var(--panel)); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; overflow-x: auto; margin: 0 0 14px; }
 .wk-prose pre.wk-code code { background: none; padding: 0; font-size: 12.5px; line-height: 1.55; }
 .wk-prose img.wk-img { max-width: 100%; height: auto; border-radius: 8px; display: block; margin: 8px 0; }
+.wk-videos { display: flex; flex-wrap: wrap; gap: 12px; margin: 0 0 14px; }
+.wk-videos .wk-video { flex: 1 1 300px; max-width: 480px; margin: 0; }
+.wk-video { width: 100%; max-width: 720px; aspect-ratio: 16 / 9; margin: 0 0 14px; border-radius: 8px; overflow: hidden; background: #000; }
+.wk-video iframe { display: block; width: 100%; height: 100%; border: 0; }
+.wk-video-cap { margin: -8px 0 14px; font-size: 13px; }
 .wk-table-wrap { overflow-x: auto; margin: 0 0 14px; max-width: 100%; }
 .wk-table { border-collapse: collapse; min-width: 50%; }
 .wk-table th, .wk-table td { border: 1px solid var(--line); padding: 6px 12px; text-align: left; vertical-align: top; }

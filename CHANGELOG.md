@@ -7,6 +7,9 @@ production deploy; 1.1.0 starts the next line. The Android app keeps its own ver
 ## [Unreleased]
 
 ### Added
+- **Wiki plays YouTube videos on the page:** a line that is only a video link becomes the player; videos linked inside text, lists or
+  tables get a player below that block. Also in the editor preview, old versions and shared pages (youtube-nocookie.com only). PDF export
+  keeps the links.
 - **One demo per visitor:** whoever opens a public demo works in a copy of their own, so a changed language, colour or contact no longer
   shows up for everybody else. The copy is deleted after the visit. On by default in demo mode for 20 visitors at a time
   (`PGHL_DEMO_VISITORS`, `0` = one shared demo as before); instances without demo mode are not affected

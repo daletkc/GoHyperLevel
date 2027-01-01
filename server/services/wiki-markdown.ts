@@ -66,6 +66,8 @@ export interface RenderOptions {
   interactive?: boolean;
   /** Level of `#` headings (2 on pages that show the title as <h1>). */
   baseLevel?: number;
+  /** Turn YouTube links into players (web page views only: PDF, chat and the mobile API keep the links). */
+  embeds?: boolean;
 }
 export interface TocEntry {
   level: number;
@@ -120,7 +122,7 @@ interface Flags {
   o: Required<RenderOptions>;
   inLink: boolean;
   /** Characters of look-ahead left for this render: bounds the work whatever the input looks like. */
-  b: { n: number };
+  b: Budget;
 }
 
 const isSpace = (c: string | undefined) => c === undefined || c === '' || /\s/.test(c);
@@ -180,6 +182,83 @@ function linkTarget(src: string, i: number, f: Flags): { url: string; next: numb
   return src[k] === ')' ? { url, next: k + 1 } : null;
 }
 
+// --- video ------------------------------------------------------------------------------------
+
+const MAX_VIDEOS = 40;
+interface Video {
+  id: string;
+  start: number;
+}
+/** Shared by everything in one render: the look-ahead left, and the videos linked / already shown. */
+interface Budget {
+  n: number;
+  linked: Video[];
+  shown: Set<string>;
+  players: number;
+}
+
+const VIDEO_ID = /^[A-Za-z0-9_-]{11}$/;
+
+/** A link to one YouTube video (watch, youtu.be, embed, shorts, live), or null. Channels and playlists are no videos. */
+export function youtubeVideo(url: string): Video | null {
+  let u: URL;
+  try {
+    u = new URL(url);
+  } catch {
+    return null;
+  }
+  if ((u.protocol !== 'https:' && u.protocol !== 'http:') || u.username || u.password || u.port) return null;
+  const host = u.hostname.toLowerCase().replace(/^(www|m)\./, '');
+  let id = '';
+  if (host === 'youtu.be') id = /^\/([^/]+)\/?$/.exec(u.pathname)?.[1] ?? '';
+  else if (host === 'youtube.com' || host === 'youtube-nocookie.com') {
+    id = u.pathname === '/watch' ? (u.searchParams.get('v') ?? '') : (/^\/(?:embed|shorts|live)\/([^/]+)\/?$/.exec(u.pathname)?.[1] ?? '');
+  }
+  if (!VIDEO_ID.test(id) || id === 'videoseries') return null;
+  // "90", "90s", "1h2m3s"
+  const t = /^(?:(\d{1,2})h)?(?:(\d{1,3})m)?(?:(\d{1,5})s?)?$/.exec(u.searchParams.get('t') ?? u.searchParams.get('start') ?? '');
+  const start = t ? Number(t[1] ?? 0) * 3600 + Number(t[2] ?? 0) * 60 + Number(t[3] ?? 0) : 0;
+  return { id, start };
+}
+
+/** Where a player goes. A plain element through the sanitiser; the <iframe> is put in afterwards. */
+const videoSlot = (v: Video) => `<div class="wk-video" data-yt="${v.id}"${v.start ? ` data-start="${v.start}"` : ''}></div>`;
+const VIDEO_SLOT = /<div class="wk-video" data-yt="([A-Za-z0-9_-]{11})"(?: data-start="(\d{1,6})")?><\/div>/g;
+// The app sends "Referrer-Policy: same-origin", and YouTube refuses to play without a referrer.
+const player = (_m: string, id: string, start?: string) =>
+  `<div class="wk-video"><iframe src="https://www.youtube-nocookie.com/embed/${id}?rel=0${start ? `&amp;start=${start}` : ''}" title="YouTube video player" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>`;
+
+/** A line that holds nothing but a video link ("▶ [label](url)", "<url>", "url"). */
+function videoLine(line: string): (Video & { label: string; url: string }) | null {
+  if (line.length > 800) return null;
+  const s = line.trim().replace(/^(?:[▶►⏵]\uFE0F?[ \t]*)/u, '');
+  const link = /^\[([^[\]\n]{0,200})\]\((https?:\/\/[^\s()]{1,500})\)$/i.exec(s);
+  const bare = link ? null : /^(?:<(https?:\/\/[^\s<>]{1,500})>|(https?:\/\/[^\s<>]{1,500}))$/i.exec(s);
+  const url = link?.[2] ?? bare?.[1] ?? bare?.[2];
+  const v = url ? youtubeVideo(url) : null;
+  if (!v) return null;
+  const label = (link?.[1] ?? '').replace(/[▶►⏵\uFE0F]/gu, '').trim();
+  // "▶ YouTube" and the like say nothing the player doesn't; a real title stays as a caption.
+  return { ...v, url: url!, label: /^(|youtube|video|watch|watch video|watch on youtube|https?:\/\/.*)$/i.test(label) ? '' : label };
+}
+
+/** Players for the videos a block linked inside its text, unless the page shows them already. */
+function linkedPlayers(b: Budget): string {
+  let slots = '';
+  for (const v of b.linked.splice(0)) {
+    if (b.shown.has(v.id) || b.players >= MAX_VIDEOS) continue;
+    b.shown.add(v.id);
+    b.players++;
+    slots += videoSlot(v);
+  }
+  return slots ? `<div class="wk-videos">${slots}</div>` : '';
+}
+
+const noteVideo = (href: string, f: Flags) => {
+  const v = f.o.embeds && f.b.linked.length < 200 ? youtubeVideo(href) : null;
+  if (v) f.b.linked.push(v);
+};
+
 function renderLink(label: string, rawLabel: string, url: string, f: Flags): string {
   const pub = f.o.publicView;
   const sch = /^(user|card|page):/.exec(url);
@@ -202,6 +281,7 @@ function renderLink(label: string, rawLabel: string, url: string, f: Flags): str
   const href = f.inLink ? null : safeHref(url, { publicView: pub });
   if (!href) return label;
   void rawLabel;
+  noteVideo(href, f);
   if (/^https?:/i.test(href)) return `<a href="${esc(href)}" target="_blank" rel="noopener noreferrer nofollow">${label}</a>`;
   return `<a href="${esc(href)}"${/^\/uploads\//.test(href) ? ' class="wk-file" target="_blank" rel="noopener noreferrer"' : ''}>${label}</a>`;
 }
@@ -335,6 +415,7 @@ function inline(src: string, f: Flags, depth = 0): string {
       const href = safeHref(url);
       if (href && /^https?:\/\/[^/\s]+\.[^/\s]+/i.test(href)) {
         flush();
+        noteVideo(href, f);
         out += `<a href="${esc(href)}" target="_blank" rel="noopener noreferrer nofollow">${esc(url.length > 90 ? `${url.slice(0, 87)}…` : url)}</a>`;
         i += url.length;
         continue;
@@ -374,7 +455,7 @@ interface State {
   ids: Map<string, number>;
   toc: TocEntry[];
   blocks: number;
-  b: { n: number };
+  b: Budget;
 }
 
 const indentOf = (s: string) => {
@@ -474,11 +555,30 @@ function parseBlocks(lines: Ln[], st: State, depth: number): string {
       }
       return;
     }
-    const joined = chunk.map((l) => l.s.trim()).join('\n');
-    if (joined) out.push(`<p>${inlineText(joined, flags)}</p>`);
+    let text: string[] = [];
+    const flushText = () => {
+      const joined = text.join('\n');
+      text = [];
+      if (joined) out.push(`<p>${inlineText(joined, flags)}</p>`);
+    };
+    for (const l of chunk) {
+      const v = o.embeds && o.profile === 'page' && st.b.players < MAX_VIDEOS ? videoLine(l.s) : null;
+      if (!v) {
+        text.push(l.s.trim());
+        continue;
+      }
+      flushText();
+      st.b.shown.add(v.id);
+      st.b.players++;
+      const caption = v.label ? `<div class="wk-video-cap"><a href="${esc(v.url)}" target="_blank" rel="noopener noreferrer nofollow">${inline(v.label, { ...flags, inLink: true }, 1)}</a></div>` : '';
+      out.push(`${videoSlot(v)}${caption}`);
+    }
+    flushText();
   };
 
   while (i < lines.length) {
+    // after each top-level block (paragraph, list, table …): players for the videos linked inside it
+    if (depth === 0 && st.b.linked.length) out.push(linkedPlayers(st.b));
     if (++st.blocks > MAX_BLOCKS) break;
     const line = lines[i];
     const s = line.s;
@@ -577,6 +677,7 @@ function parseBlocks(lines: Ln[], st: State, depth: number): string {
     para(i, j);
     i = j;
   }
+  if (depth === 0 && st.b.linked.length) out.push(linkedPlayers(st.b));
   return out.join('\n');
 }
 
@@ -684,11 +785,12 @@ function toLines(src: string): Ln[] {
 }
 
 export function renderMarkdown(source: string, options: RenderOptions = {}): Rendered {
-  const o: Required<RenderOptions> = { profile: options.profile ?? 'page', publicView: !!options.publicView, interactive: !!options.interactive, baseLevel: Math.min(Math.max(options.baseLevel ?? 1, 1), 3) };
+  const o: Required<RenderOptions> = { profile: options.profile ?? 'page', publicView: !!options.publicView, interactive: !!options.interactive, baseLevel: Math.min(Math.max(options.baseLevel ?? 1, 1), 3), embeds: !!options.embeds && options.profile !== 'chat' };
   const src = String(source ?? '').slice(0, MAX_SOURCE);
-  const st: State = { o, ids: new Map(), toc: [], blocks: 0, b: { n: 3_000_000 } };
+  const st: State = { o, ids: new Map(), toc: [], blocks: 0, b: { n: 3_000_000, linked: [], shown: new Set(), players: 0 } };
   const html = parseBlocks(toLines(src), st, 0);
-  return { html: sanitizeHtml(html), toc: st.toc };
+  const clean = sanitizeHtml(html);
+  return { html: o.embeds ? clean.replace(VIDEO_SLOT, player) : clean, toc: st.toc };
 }
 
 /** Chat messages: inline formatting, quotes, lists and code – no headings, tables or cards-as-blocks. */
@@ -735,7 +837,7 @@ const ALLOWED: Record<string, Record<string, AttrRule>> = {
   a: { href, class: cls, target: (v) => (v === '_blank' ? v : null), rel: (v) => (/^(noopener|noreferrer|nofollow| )+$/.test(v) ? v : null), 'data-card-kind': kindRule, 'data-card-id': ref, 'data-page': ref },
   img: { src, alt: short, class: cls, loading: (v) => (v === 'lazy' ? v : null) },
   span: { class: cls, 'data-user': ref },
-  div: { class: cls, 'data-kind': (v) => (/^[a-z]{3,10}$/.test(v) ? v : null), 'data-card-kind': kindRule, 'data-card-id': ref },
+  div: { class: cls, 'data-kind': (v) => (/^[a-z]{3,10}$/.test(v) ? v : null), 'data-card-kind': kindRule, 'data-card-id': ref, 'data-yt': (v) => (VIDEO_ID.test(v) ? v : null), 'data-start': num },
   table: { class: cls },
   thead: {},
   tbody: {},

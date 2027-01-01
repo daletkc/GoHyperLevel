@@ -63,6 +63,9 @@ Card kinds: `contact`, `company`, `deal`, `pipeline`, `task`, `ticket`, `canvas`
 Links may be `https`, `http`, `mailto`, `tel`, `/path` and `#anchor`; images `https` or the media library
 (`/uploads/…`). Raw HTML is shown as text.
 
+A YouTube link on a line of its own becomes a video player; a video linked inside text, a list or a table gets a
+player below that block. PDF export and chat keep the links.
+
 ## Spaces and who may do what
 
 A **space** (up to 50 per sub-account) groups pages and carries the access rule:
@@ -83,7 +86,8 @@ resolver, same area rights, same sub-account filter).
 
 * **Server-side rendering with two independent layers**: the renderer escapes every character and writes
   only its own tags, URLs are checked against an allow-list; then an allow-list sanitiser keeps only known tags,
-  attributes and classes. Even a renderer bug could not put script, event handlers, styles or foreign frames on a
+  attributes and classes. The only frame is the YouTube player, built by the server from a checked video id
+  (`youtube-nocookie.com`). Even a renderer bug could not put script, event handlers, styles or foreign frames on a
   page. The tests run ~70 hostile payloads through page, public, chat and comment rendering.
 * **Bounded work**: source size, line count, nesting depth and a total work budget are capped, so a hostile page
   cannot hold the server (a megabyte of `[` or `*` renders in milliseconds).
