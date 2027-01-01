@@ -6,6 +6,10 @@ production deploy; 1.1.0 starts the next line. The Android app keeps its own ver
 
 ## [Unreleased]
 
+### Changed
+
+- Wiki: with the main menu collapsed, a page uses the whole width; table cells no longer break words in the middle.
+
 ### Added
 - **One demo per visitor:** whoever opens a public demo works in a copy of their own, so a changed language, colour or contact no longer
   shows up for everybody else. The copy is deleted after the visit. On by default in demo mode for 20 visitors at a time

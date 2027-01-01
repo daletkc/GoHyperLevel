@@ -29,6 +29,8 @@
 .wk-table { border-collapse: collapse; min-width: 50%; }
 .wk-table th, .wk-table td { border: 1px solid var(--line); padding: 6px 12px; text-align: left; vertical-align: top; }
 .wk-table th { background: color-mix(in srgb, var(--brand) 8%, var(--panel)); font-weight: 700; }
+/* on a wiki page words stay whole in table cells; a table that does not fit scrolls in its wrapper */
+.wkp-doc .wk-table th, .wkp-doc .wk-table td { overflow-wrap: break-word; }
 .wk-al-c { text-align: center !important; } .wk-al-r { text-align: right !important; }
 .wk-callout { --c: #3b82f6; border: 1px solid color-mix(in srgb, var(--c) 30%, var(--line)); border-left: 4px solid var(--c); background: color-mix(in srgb, var(--c) 9%, var(--panel)); border-radius: 10px; padding: 10px 16px; margin: 14px 0; }
 .wk-callout-tip { --c: #8b5cf6; } .wk-callout-warning { --c: #f59e0b; } .wk-callout-danger { --c: #ef4444; } .wk-callout-success { --c: #10b981; }
@@ -142,6 +144,10 @@ a.ck-embed:hover { border-color: var(--brand); box-shadow: 0 2px 10px rgba(0, 0,
 .wkp-main { overflow-y: auto; min-width: 0; position: relative; scroll-behavior: smooth; }
 .wkp-doc { max-width: 940px; margin: 0 auto; padding: 18px 32px 90px; }
 .wkp-doc.wide { max-width: 1280px; }
+/* main menu collapsed to icons: the page takes the whole width, the padding stays */
+@media not all and (max-width: 860px) {
+  :root:is([data-sidebar='rail'], [data-size='medium']) .wkp .wkp-doc { max-width: none; }
+}
 .wkp-toolbar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
 .wkp-crumbs { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; color: var(--muted); font-size: 13px; flex: 1; min-width: 160px; }
 .wkp-crumbs a { color: var(--muted); } .wkp-crumbs a:hover { color: var(--brand-text, var(--brand)); }
